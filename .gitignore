@@ -1,0 +1,8 @@
+*.py
+*.pkl
+*.h5
+*.pt
+*.db
+*.sqlite3
+.vscode/
+__pycache__/

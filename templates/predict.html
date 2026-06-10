@@ -1,0 +1,179 @@
+{% extends "base.html" %}
+{% block title %}Analyze Video — ParkGuard AI{% endblock %}
+
+{% block content %}
+<section class="page-hero">
+  <div class="glow glow-1"></div>
+  <div class="container">
+    <div class="section-label">Activity Recognition</div>
+    <h1 class="page-title">Upload & <span class="gradient-text">Analyze</span></h1>
+    <p class="page-sub">Upload park surveillance footage to detect safe and unsafe activities using our dual-engine AI.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="predict-layout">
+
+      <!-- UPLOAD PANEL -->
+      <div class="upload-panel" id="uploadPanel">
+        <div class="drop-zone" id="dropZone">
+          <div class="dz-icon"></div>
+          <h3>Drop your video here</h3>
+          <p>or click to browse files</p>
+          <p class="dz-formats">Supported: MP4, AVI, MOV, WebM · Max 500MB</p>
+          <input type="file" id="videoInput" accept="video/*" style="display:none" onchange="handleFile(this.files[0])"/>
+        </div>
+
+        <!-- FILE PREVIEW -->
+        <div class="file-preview" id="filePreview" style="display:none">
+          <div class="fp-info">
+            <span class="fp-icon"></span>
+            <div>
+              <div class="fp-name" id="fpName"></div>
+              <div class="fp-size" id="fpSize"></div>
+            </div>
+            <button class="fp-remove" onclick="clearFile()">✕</button>
+          </div>
+          <video id="previewVideo" controls style="width:100%;border-radius:10px;margin-top:12px;"></video>
+        </div>
+
+        <button class="btn btn-primary btn-full" id="analyzeBtn" onclick="uploadVideo()" style="display:none">
+          <span id="analyzeBtnText">Run Safety Analysis →</span>
+        </button>
+      </div>
+
+      <!-- RESULTS PANEL -->
+      <div class="results-panel">
+
+        <!-- IDLE STATE -->
+        <div class="result-idle" id="resultIdle">
+          <div class="idle-icon"></div>
+          <h3>Awaiting Analysis</h3>
+          <p>Upload a video on the left to see the annotated results here.</p>
+          <div class="legend">
+            <div class="legend-item"><span class="legend-dot safe-dot"></span>SAFE — Normal activity detected</div>
+            <div class="legend-item"><span class="legend-dot unsafe-dot"></span>UNSAFE — Hazard or threat detected</div>
+            <div class="legend-item"><span class="legend-dot warn-dot"></span>MONITORING — Uncertain / low confidence</div>
+          </div>
+        </div>
+
+        <!-- PROCESSING STATE -->
+        <div class="result-processing" id="resultProcessing" style="display:none">
+          <div class="processing-anim">
+            <div class="proc-ring"></div>
+            <div class="proc-icon"></div>
+          </div>
+          <h3>Analyzing...</h3>
+          <p id="procStatus">Running pose estimation and scene analysis...</p>
+          <div class="proc-steps">
+            <div class="proc-step active" id="ps1"> Loading video frames</div>
+            <div class="proc-step" id="ps2"> Running MediaPipe pose detection</div>
+            <div class="proc-step" id="ps3"> Classifying activities</div>
+            <div class="proc-step" id="ps4"> Writing annotated output</div>
+          </div>
+        </div>
+
+        <!-- RESULT STATE -->
+        <div class="result-done" id="resultDone" style="display:none">
+          <h3>Analysis Complete</h3>
+          <video id="resultVideo" controls style="width:100%;border-radius:12px;"></video>
+          <a id="downloadBtn" class="btn btn-ghost btn-full" style="margin-top:12px" download>⬇ Download Annotated Video</a>
+          <button class="btn btn-ghost btn-full" style="margin-top:8px" onclick="resetAnalysis()">Analyze Another Video</button>
+        </div>
+
+        <!-- ERROR STATE -->
+        <div class="result-error" id="resultError" style="display:none">
+          <div class="err-icon">⚠️</div>
+          <h3>Analysis Failed</h3>
+          <p id="errMsg"></p>
+          <button class="btn btn-ghost" onclick="resetAnalysis()">Try Again</button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const dropZone = document.getElementById('dropZone');
+let selectedFile = null;
+
+dropZone.addEventListener('click', () => document.getElementById('videoInput').click());
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('drag-over'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('drag-over'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault(); dropZone.classList.remove('drag-over');
+  if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+});
+
+function handleFile(file) {
+  selectedFile = file;
+  document.getElementById('dropZone').style.display = 'none';
+  document.getElementById('filePreview').style.display = 'block';
+  document.getElementById('analyzeBtn').style.display = 'block';
+  document.getElementById('fpName').textContent = file.name;
+  document.getElementById('fpSize').textContent = (file.size / 1024 / 1024).toFixed(1) + ' MB';
+  const url = URL.createObjectURL(file);
+  document.getElementById('previewVideo').src = url;
+}
+
+function clearFile() {
+  selectedFile = null;
+  document.getElementById('dropZone').style.display = 'flex';
+  document.getElementById('filePreview').style.display = 'none';
+  document.getElementById('analyzeBtn').style.display = 'none';
+  document.getElementById('videoInput').value = '';
+}
+
+function resetAnalysis() {
+  clearFile();
+  document.getElementById('resultIdle').style.display = 'flex';
+  document.getElementById('resultProcessing').style.display = 'none';
+  document.getElementById('resultDone').style.display = 'none';
+  document.getElementById('resultError').style.display = 'none';
+}
+
+function animateSteps() {
+  const steps = ['ps1','ps2','ps3','ps4'];
+  let i = 0;
+  const iv = setInterval(() => {
+    if (i > 0) document.getElementById(steps[i-1]).classList.remove('active');
+    if (i < steps.length) { document.getElementById(steps[i]).classList.add('active', 'done'); i++; }
+    else clearInterval(iv);
+  }, 1800);
+}
+
+async function uploadVideo() {
+  if (!selectedFile) return;
+  document.getElementById('resultIdle').style.display = 'none';
+  document.getElementById('resultProcessing').style.display = 'flex';
+  animateSteps();
+
+  const formData = new FormData();
+  formData.append('video', selectedFile);
+
+  try {
+    const res = await fetch('/predict', { method: 'POST', body: formData });
+    const data = await res.json();
+    document.getElementById('resultProcessing').style.display = 'none';
+    if (data.success) {
+      document.getElementById('resultDone').style.display = 'block';
+      document.getElementById('resultVideo').src = data.video_url;
+      const dl = document.getElementById('downloadBtn');
+      dl.href = data.video_url;
+      dl.download = 'parkguard_analysis.webm';
+    } else {
+      document.getElementById('resultError').style.display = 'flex';
+      document.getElementById('errMsg').textContent = data.message;
+    }
+  } catch(e) {
+    document.getElementById('resultProcessing').style.display = 'none';
+    document.getElementById('resultError').style.display = 'flex';
+    document.getElementById('errMsg').textContent = 'Network error. Please try again.';
+  }
+}
+</script>
+{% endblock %}

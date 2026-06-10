@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% block title %}ParkGuard AI — Intelligent Park Surveillance{% endblock %}
+
+{% block content %}
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="grid-overlay"></div>
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-badge">AI-Powered · Real-Time · Intelligent</div>
+    <h1 class="hero-title">
+      Smarter Parks.<br/>
+      <span class="gradient-text">Safer Communities.</span>
+    </h1>
+    <p class="hero-sub">
+      ParkGuard uses computer vision and deep learning to detect unsafe activity in public parks — in real time. Upload surveillance footage and get instant safety analysis.
+    </p>
+    <div class="hero-actions">
+      <a href="/predict" class="btn btn-primary">
+        <span>Start Analysis</span>
+        <span class="btn-arrow">→</span>
+      </a>
+      <a href="/about" class="btn btn-ghost">Learn How It Works</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">98%</span><span class="stat-label">Detection Accuracy</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">Real-Time</span><span class="stat-label">Analysis Speed</span></div>
+      <div class="stat-divider"></div>
+      <div class="stat"><span class="stat-num">12+</span><span class="stat-label">Activity Types</span></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="scan-box">
+      <div class="scan-corners"></div>
+      <div class="scan-line"></div>
+      <div class="scan-labels">
+        <span class="scan-tag safe"> SAFE — Walking</span>
+        <span class="scan-tag unsafe">⚠ UNSAFE — Fight Detected</span>
+        <span class="scan-tag monitor"> MONITORING...</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section" id="how">
+  <div class="container">
+    <div class="section-label">How It Works</div>
+    <h2 class="section-title">Three Steps to Safety</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <div class="step-icon"></div>
+        <h3>Upload Footage</h3>
+        <p>Upload any park surveillance video. We support MP4, AVI, MOV, and WebM formats.</p>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <div class="step-icon"></div>
+        <h3>AI Analyzes</h3>
+        <p>Our dual-engine AI — pose estimation + vision transformer — analyzes every frame for threats.</p>
+      </div>
+      <div class="step-connector"></div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <div class="step-icon"></div>
+        <h3>Get Results</h3>
+        <p>Receive an annotated video with SAFE / UNSAFE / MONITORING labels on every detected activity.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY IT MATTERS -->
+<section class="section section-dark" id="why">
+  <div class="container">
+    <div class="section-label">The Problem</div>
+    <h2 class="section-title">Why Parks Need<br/>Intelligent Surveillance</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon"></div>
+        <h3>Public Safety Gaps</h3>
+        <p>Traditional CCTV requires constant human monitoring — making it slow, expensive, and prone to missed incidents.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"></div>
+        <h3>Need for Speed</h3>
+        <p>Incidents in parks escalate fast. Human operators can't react fast enough. AI acts in milliseconds.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"></div>
+        <h3>Precision Detection</h3>
+        <p>ParkGuard identifies fights, falls, dangerous vehicles, fire, and hazardous behavior automatically.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"></div>
+        <h3>Data-Driven Decisions</h3>
+        <p>Park administrators gain insights on activity patterns to better allocate security resources.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-glow"></div>
+  <h2>Ready to analyze your footage?</h2>
+  <p>Upload a video and get your safety report in minutes.</p>
+  <a href="{% if user %}/predict{% else %}/login{% endif %}" class="btn btn-primary btn-lg">
+    Start Now →
+  </a>
+</section>
+
+{% endblock %}

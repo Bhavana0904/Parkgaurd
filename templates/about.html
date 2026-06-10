@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}About — ParkGuard AI{% endblock %}
+
+{% block content %}
+
+<section class="page-hero">
+  <div class="glow glow-1"></div>
+  <div class="container">
+    <div class="section-label">About ParkGuard</div>
+    <h1 class="page-title">Built to protect the places<br/><span class="gradient-text">people love most.</span></h1>
+    <p class="page-sub">ParkGuard is an AI-powered video surveillance platform designed specifically for public parks and open spaces.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text">
+        <div class="section-label">What It Does</div>
+        <h2>Dual-Engine Intelligence</h2>
+        <p>ParkGuard runs two AI models simultaneously on every frame of footage:</p>
+        <ul class="feature-list">
+          <li>
+            <span class="fl-icon"></span>
+            <div>
+              <strong> Pose Estimation</strong>
+              <p>Tracks  body landmarks per person to classify actions — walking, jogging, falling, fighting — with biomechanical precision.</p>
+            </div>
+          </li>
+          <li>
+            <span class="fl-icon"></span>
+            <div>
+              <strong>Vision Transformer (ViT)</strong>
+              <p> model scans the scene for environmental hazards — fire, vehicles, crashes — that body pose alone can't detect.</p>
+            </div>
+          </li>
+          <li>
+            <span class="fl-icon"></span>
+            <div>
+              <strong>Danger Lock System</strong>
+              <p>Once a threat is detected, the system holds the UNSAFE alert.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="about-visual">
+        <div class="pipeline-card">
+          <div class="pipeline-step">
+            <span class="ps-num">1</span>
+            <span class="ps-label">Video Frame Input</span>
+          </div>
+          <div class="pipeline-arrow">↓</div>
+          <div class="pipeline-row">
+            <div class="pipeline-branch">
+              <span class="ps-tag tag-blue">pose detection</span>
+              <span class="ps-desc">Pose landmarks</span>
+            </div>
+            <div class="pipeline-plus">+</div>
+            <div class="pipeline-branch">
+              <span class="ps-tag tag-green">hazard identification</span>
+              <span class="ps-desc">Scene hazards</span>
+            </div>
+          </div>
+          <div class="pipeline-arrow">↓</div>
+          <div class="pipeline-step">
+            <span class="ps-num">3</span>
+            <span class="ps-label">Safety Decision Engine</span>
+          </div>
+          <div class="pipeline-arrow">↓</div>
+          <div class="pipeline-row" style="justify-content:space-evenly">
+            <span class="ps-tag tag-safe"> SAFE</span>
+            <span class="ps-tag tag-unsafe">⚠ UNSAFE</span>
+            <span class="ps-tag tag-warn"> MONITORING</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-dark">
+  <div class="container">
+    <div class="section-label">Detectable Activities</div>
+    <h2 class="section-title">What ParkGuard Can Identify</h2>
+    <div class="activity-grid">
+      <div class="activity safe-act"> Walking / Jogging</div>
+      <div class="activity safe-act"> Sitting / Resting</div>
+      <div class="activity safe-act"> Playing / Sports</div>
+      <div class="activity unsafe-act">⚠ Fighting / Assault</div>
+      <div class="activity unsafe-act">⚠ Falling / Injury</div>
+      <div class="activity unsafe-act">⚠ Fire / Smoke</div>
+      <div class="activity unsafe-act">⚠ Vehicle Intrusion</div>
+      <div class="activity unsafe-act">⚠ Crash / Accident</div>
+      <div class="activity warn-act"> Uncertain Pose</div>
+      <div class="activity warn-act"> Low Confidence</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-label">Use Cases</div>
+    <h2 class="section-title">Who Is It For?</h2>
+    <div class="cards">
+      <div class="card">
+        <div class="card-icon"></div>
+        <h3>Municipal Authorities</h3>
+        <p>City councils and park departments can review uploaded footage from any park camera to identify incidents post-event.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"></div>
+        <h3>Security Teams</h3>
+        <p>Private security firms managing park safety can automate footage review and reduce manual monitoring hours.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon"></div>
+        <h3>Researchers</h3>
+        <p>Academic and policy researchers studying public space safety can use ParkGuard to label and analyze behavioral datasets.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

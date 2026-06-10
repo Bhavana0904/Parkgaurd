@@ -1,0 +1,10 @@
+flask
+werkzeug
+opencv-python
+joblib
+numpy
+mediapipe
+transformers
+Pillow
+torch
+scikit-learn
